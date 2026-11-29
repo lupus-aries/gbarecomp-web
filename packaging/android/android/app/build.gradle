@@ -1,0 +1,27 @@
+plugins {
+    id "com.android.application"
+}
+
+// Valores por jogo chegam como -P pelo scripts/port-android.sh.
+def p = { String k -> providers.gradleProperty(k).get() }
+def engineRoot = new File(p("gbarecompRoot"))
+
+ext.gbaGame = [
+    applicationId : p("gbaAppId"),
+    versionCode   : 1,
+    versionName   : "1.0",
+    title         : p("gbaTitle"),
+    romSha1       : [p("gbaRomSha1")],
+    romSize       : p("gbaRomSize") as long,
+    romFile       : "game.gba",
+    biosRequired  : true,
+    orientation   : "landscape",
+    variant       : "game",
+    gameToml      : new File(p("gbaGameToml")),
+    gameRoot      : new File(engineRoot, "packaging/android"),
+    engineRoot    : engineRoot,
+    cmakeArguments: ["-DGBA_GAME_PROJECT=" + p("gbaGameProject"),
+                     "-DGBARECOMP_GENERATED_BIOS_DIR=" + p("gbaBiosGen")],
+]
+
+apply from: new File(engineRoot, "platform/android/gbarecomp-app.gradle")
