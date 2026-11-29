@@ -25,6 +25,7 @@ static int game_main(int argc, char** argv) {
     if (on_mobile) {
         opts.resume_suspend_state_on_launch = true;
         opts.ui_touch_friendly = true;  // gamepad virtual fica no padrão da plataforma (ligado)
+        opts.orientation = gbarecomp::RunOptions::Orientation::Any;  // retrato ou paisagem, segue o aparelho
     }
     std::vector<char*> av;
     for (auto& s : args) av.push_back(s.data());

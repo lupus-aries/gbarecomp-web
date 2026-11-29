@@ -15,7 +15,7 @@ ext.gbaGame = [
     romSize       : p("gbaRomSize") as long,
     romFile       : "game.gba",
     biosRequired  : true,
-    orientation   : "landscape",
+    orientation   : "any",
     variant       : "game",
     gameToml      : new File(p("gbaGameToml")),
     gameRoot      : new File(engineRoot, "packaging/android"),
