@@ -20,7 +20,12 @@ endif()
 # shards gigantes: otimização limitada e sem debug info (mesmo critério dos ports do upstream)
 set_source_files_properties(${GBA_SHARDS} PROPERTIES COMPILE_OPTIONS "-O2;-g0")
 
-add_library(main SHARED main.cpp ${GBA_GENERATED})
+# fora do Android (scripts/port-linux.sh) o mesmo main.cpp vira executável nativo
+if(ANDROID)
+    add_library(main SHARED main.cpp ${GBA_GENERATED})
+else()
+    add_executable(main main.cpp ${GBA_GENERATED})
+endif()
 target_include_directories(main PRIVATE
     "${GBA_GAME_PROJECT}/framework/include"
     "${GBA_GAME_PROJECT}/generated"
